@@ -151,9 +151,10 @@ const readingMatchingTask = (number, title, people, questions, answers, explanat
   </section>
 `;
 
-const readingHeadingTask = (number, title, hint, passages, options, answers, explanation) => `
+const readingHeadingTask = (number, title, hint, passages, options, answers, explanation, instruction = "") => `
   <section class="reading-heading-exercise" data-reading-heading-exercise aria-label="Reading Part 5 question ${number}: ${title}">
-    <div class="reading-heading-prompt"><strong>${title} : ${hint}</strong></div>
+    ${hint ? `<div class="reading-heading-prompt"><strong>${title} : ${hint}</strong></div>` : ""}
+    ${instruction ? `<div class="reading-heading-instruction">${instruction}</div>` : ""}
     <ol class="reading-heading-questions" aria-label="Ghép tiêu đề với đoạn văn">
       ${passages.map((passage, index) => `
         <li class="reading-heading-question">
@@ -2107,6 +2108,68 @@ const readingPart5Questions = [
       "Uniformity is as a disadvantage",
     ], ""),
   },
+  {
+    kicker: "Reading · Part 5",
+    title: "Charles Dickens",
+    available: true,
+    questionCount: 7,
+    body: readingHeadingTask(4, "Charles Dickens", "", [
+      "The popularity of Dickens's works in our time remains a global phenomenon. Although he wrote his novels in the 19th century, his works have had a global impact. In addition, these masterpieces helped connect Renaissance drama to the multimedia revolution. Many readers find the characters and themes surprisingly modern.",
+      "Shakespeare's plays are difficult to understand and sometimes require the reader to struggle or think twice to figure out the character's thoughts. Sometimes the dialogue tends to be emotional without any connection to the context of the story. There are many passages that are a confusing mess of single words and old classical vocabulary.",
+      "Hamlet is a Renaissance tragedy written by Shakespeare. The play is very long and has plot twists that keep the reader guessing. Dickens had a special interest in the work. He told his daughter to keep an eye on Hamlet. For Dickens' novels, he sometimes created serial editions, with new chapters released monthly, keeping readers eagerly awaiting the next issue.",
+      "Dickens's legacy is undeniable. His works have been translated and used in over 100 countries and are studied by most schoolchildren in the world. It has even been said that Dickens' legacy belongs not to one era but to all times. It is easy to see that Dickens lives on in society and culture through his language and through his enduring influence on education and the media.",
+      "Dickens achieved success at a young age. His first novel, The Pickwick Papers, was published when he was only 24 and became a bestseller. His success increased throughout the 1590s. He was honored as a member of the Lord Chamber Men - those lucky enough to perform for the Queen of England on many occasions. Alongside his novels and plays, he also published many poems in his own style.",
+      "As Dickens's reputation grew, the question arose whether to preserve his legacy and make it live on. Dickens himself was always keen to make his mark and to maintain his uniqueness. He even attempted to break the dominance of the popular comedies of the time with a series of dramatic plays.",
+      "To mark the 400th anniversary of Dickens's death, there will be a number of events to help readers, and especially students, better understand his works. There will be videos detailing the content of each of his works to help people excitedly explore the pinnacle of language and the meaning his works bring to our daily lives.",
+    ], [
+      "The influence of the media",
+      "Keeping the reader guessing",
+      "Difficulties for modern readers",
+      "Dickens for our time",
+      "Bring the books to life",
+      "Trying to protect his property",
+      "Dickens' early success",
+    ], [
+      "Dickens for our time",
+      "Difficulties for modern readers",
+      "Keeping the reader guessing",
+      "The influence of the media",
+      "Dickens' early success",
+      "Trying to protect his property",
+      "Bring the books to life",
+    ], "", "Read the text. Match the headings to the paragraphs. There is one heading that you will not use."),
+  },
+  {
+    kicker: "Reading · Part 5",
+    title: "CONSUMER AGE OF THE 20TH CENTURY",
+    available: true,
+    questionCount: 7,
+    body: readingHeadingTask(5, "CONSUMER AGE OF THE 20TH CENTURY", "", [
+      "The movement towards making products last longer has gained momentum in response to environmental concerns and the negative impacts of consumerism. Emphasizing durability and quality over quantity, this shift encourages sustainable practices that reduce waste. As industries adapt to consumer demand for long-lasting products, a culture of mindfulness in consumption is emerging, promoting sustainability across various sectors.",
+      "The 'consumer age' reflects a temporary societal experiment characterized by fast fashion and instant gratification, often prioritizing immediate satisfaction over long-term value. While this approach offers convenience, its unsustainable nature has led to environmental degradation and economic instability. As society faces these consequences, there's a growing need to reassess consumption patterns and adopt responsible practices for a sustainable future.",
+      "Secrecy in the consumer age often masks the true costs of production, including environmental harm and labor exploitation, leading to consumer ignorance. This lack of transparency perpetuates irresponsible consumption habits. However, increasing consumer awareness is prompting calls for greater transparency in supply chains, encouraging companies to adopt more ethical practices that prioritize sustainability and accountability.",
+      "The principles of responsible consumption and sustainability remain highly relevant today, particularly in light of ongoing climate challenges. Movements advocating for minimalism, recycling, and upcycling are gaining traction, promoting experiences over material goods. Educational initiatives are also raising awareness about the environmental impacts of consumption, underscoring the importance of informed choices in fostering a sustainable future.",
+      "Generosity can be difficult in a consumer-driven society where individuals' gain often overshadows collective well-being. This dilemma is compounded by societal norms prioritizing personal success. To foster a culture of generosity, individuals must recognize the value of collaboration and support, understanding that generosity benefits both individuals and their communities, ultimately leading to a more equitable society.",
+      "Compromise is essential in the consumer age, allowing individuals to balance personal desires with collective responsibilities. Consumers face dilemmas that require them to weigh convenience against environmental impact. By making conscious compromises - such as choosing sustainable brands or supporting local businesses - individuals can contribute to a sustainable future while enjoying the benefits of modern life.",
+      "The consumer age imparts vital lessons about consumption, emphasizing that true value lies in quality and impact rather than quantity. By embracing sustainability, individuals can take responsibility for their choices and contribute to their communities. Lessons learned highlight the importance of transparency, collaboration, and generosity, encouraging consumers to prioritize practices that foster a sustainable and equitable future for all.",
+    ], [
+      "A temporary experiment",
+      "Still relevant to our times",
+      "Making things last longer",
+      "Reason to reach a compromise",
+      "The reason of secrecy",
+      "Important lessons for all of us",
+      "The difficulty of being generous",
+    ], [
+      "Making things last longer",
+      "A temporary experiment",
+      "The reason of secrecy",
+      "Still relevant to our times",
+      "The difficulty of being generous",
+      "Reason to reach a compromise",
+      "Important lessons for all of us",
+    ], "", "Read the passage quickly. Choose a heading for each numbered paragraph (1–7) from the drop-down box. There is one more heading than you need."),
+  },
 ];
 
 const getReadingQuestions = (partId) => {
@@ -2156,7 +2219,7 @@ const readingParts = [
     heading: "Reading · Part 5",
     title: "Reading Practice - Part 5",
     description: "Ghép tiêu đề với đoạn văn",
-    count: 3,
+    count: 5,
   },
 ];
 
@@ -2165,6 +2228,12 @@ const practiceView = document.getElementById("practiceView");
 const readingView = document.getElementById("readingView");
 const writingView = document.getElementById("writingView");
 const writingTopicGrid = document.getElementById("writingTopicGrid");
+const writingNoTimerToggle = document.getElementById("writingNoTimerToggle");
+const writingTimerModeStatus = document.getElementById("writingTimerModeStatus");
+const writingStartDescription = document.getElementById("writingStartDescription");
+const writingTopicModeSummary = document.getElementById("writingTopicModeSummary");
+const writingHeroSubtitle = document.getElementById("writingHeroSubtitle");
+const writingTimeBadge = document.getElementById("writingTimeBadge");
 const practiceBackButton = document.getElementById("practiceBackButton");
 const readingLandingPanel = document.getElementById("readingLandingPanel");
 const readingPartPanel = document.getElementById("readingPartPanel");
@@ -2317,6 +2386,7 @@ let activeSkill = null;
 let activePart = 0;
 let writingAnswerDrafts = [];
 let writingAiFeedbackDraft = null;
+let writingNoTimer = false;
 let speakingSessionAudioDraft = null;
 let speakingSessionAudioError = "";
 let speakingPartAudioDrafts = {
@@ -3368,7 +3438,7 @@ const returnToWritingPractice = () => {
   }
   practiceView.querySelector(".practice-actions").hidden = false;
   partTabs.hidden = false;
-  timerChip.hidden = false;
+  timerChip.hidden = writingNoTimer;
   activePart = activeSkill.parts.length - 1;
   renderPart();
 };
@@ -3750,16 +3820,40 @@ const renderWritingLanding = () => {
     const number = index + 1;
     const unavailable = topic.unavailable === true;
     return `
-      <button class="writing-topic-card" type="button" data-writing-topic="${topic.id}" ${unavailable ? "disabled" : ""} aria-label="${unavailable ? `Chủ đề ${number}, tên chưa hiển thị trong video nguồn` : `${number}. ${topic.title}, 4 Part, 50 phút`}">
+      <button class="writing-topic-card" type="button" data-writing-topic="${topic.id}" ${unavailable ? "disabled" : ""} aria-label="${unavailable ? `Chủ đề ${number}, tên chưa hiển thị trong video nguồn` : `${number}. ${topic.title}, 4 Part, ${writingNoTimer ? "không giới hạn thời gian" : "50 phút"}`}">
         <span class="writing-topic-card-top">
           <span class="writing-topic-number">${String(number).padStart(2, "0")}</span>
           <span class="writing-topic-arrow" aria-hidden="true">→</span>
         </span>
         <strong>${topic.title}</strong>
-        <span class="writing-topic-meta">${unavailable ? "Chưa rõ tên nguồn" : "4 Part · 50 phút"}</span>
+        <span class="writing-topic-meta">${unavailable ? "Chưa rõ tên nguồn" : writingNoTimer ? "4 Part · Không giới hạn thời gian" : "4 Part · 50 phút"}</span>
       </button>
     `;
   }).join("");
+};
+
+const updateWritingTimerMode = () => {
+  writingNoTimerToggle.setAttribute("aria-pressed", String(writingNoTimer));
+  writingTimerModeStatus.textContent = writingNoTimer
+    ? "Đã bật chế độ không tính thời gian."
+    : "Đang áp dụng thời gian 50 phút.";
+  writingStartDescription.textContent = writingNoTimer
+    ? "Chọn một chủ đề để làm lần lượt cả 4 Part không giới hạn thời gian. Các Part chưa có đề từ video nguồn sẽ được đánh dấu rõ."
+    : "Chọn một chủ đề để làm lần lượt cả 4 Part trong 50 phút. Các Part chưa có đề từ video nguồn sẽ được đánh dấu rõ.";
+  writingTopicModeSummary.textContent = writingNoTimer
+    ? "30 chủ đề · 4 Part · không tính thời gian"
+    : "30 chủ đề · 4 Part · 50 phút";
+  writingHeroSubtitle.textContent = writingNoTimer
+    ? "Kỹ năng viết · luyện tập toàn bộ 4 Part, không giới hạn thời gian"
+    : "Kỹ năng viết · thi thử toàn bộ 4 Part, 50 phút";
+  writingTimeBadge.textContent = writingNoTimer ? "Không giới hạn thời gian" : "50 phút / bài";
+  writingTopicGrid.querySelectorAll("[data-writing-topic]").forEach((topicButton) => {
+    const meta = topicButton.querySelector(".writing-topic-meta");
+    if (meta && !topicButton.disabled) {
+      meta.textContent = writingNoTimer ? "4 Part · Không giới hạn thời gian" : "4 Part · 50 phút";
+      topicButton.setAttribute("aria-label", `${Number(topicButton.querySelector(".writing-topic-number").textContent)}. ${topicButton.querySelector("strong").textContent}, 4 Part, ${writingNoTimer ? "không giới hạn thời gian" : "50 phút"}`);
+    }
+  });
 };
 
 const renderSpeakingLanding = () => {
@@ -4225,6 +4319,7 @@ const startWriting = () => {
   practiceView.classList.remove("is-reading-detail");
   timerChip.hidden = true;
   renderWritingLanding();
+  updateWritingTimerMode();
   setActiveNav("Writing");
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
@@ -4270,14 +4365,16 @@ const startWritingTopic = (topicId) => {
   partTabs.hidden = false;
   readingBottomLeft.hidden = true;
   readingCheckButton.hidden = true;
-  timerChip.hidden = false;
+  timerChip.hidden = writingNoTimer;
   setActiveNav("Writing");
   saveStatus.textContent = "Chưa lưu";
   saveStatus.style.color = "";
   document.querySelector(".saved-dot").style.background = "";
   renderTabs();
   renderPart();
-  startSessionTimer(skills.Writing.duration);
+  if (!writingNoTimer) {
+    startSessionTimer(skills.Writing.duration);
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
 
@@ -4302,7 +4399,7 @@ const openReadingPart = (partId) => {
     : part.id === "4"
       ? "Làm lần lượt 5 bài. Mỗi bài gồm 4 đoạn ý kiến và 7 câu hỏi ghép người phù hợp."
       : part.id === "5"
-        ? "Làm lần lượt 3 bài. Mỗi bài gồm 7 đoạn văn cần ghép với tiêu đề phù hợp."
+        ? "Làm lần lượt 5 bài. Mỗi bài gồm 7 đoạn văn cần ghép với tiêu đề phù hợp."
         : "Làm lần lượt 10 bài. Video đã gửi có nội dung chi tiết cho câu 1–5; các câu còn lại chưa có đủ dữ liệu.";
   readingQuestionTotal.textContent = `${part.count} bài`;
 
@@ -5582,6 +5679,11 @@ readingView.addEventListener("click", (event) => {
 });
 
 writingView.addEventListener("click", (event) => {
+  if (event.target.closest("#writingNoTimerToggle")) {
+    writingNoTimer = !writingNoTimer;
+    updateWritingTimerMode();
+    return;
+  }
   const topicButton = event.target.closest("[data-writing-topic]");
   if (topicButton && !topicButton.disabled) {
     startWritingTopic(topicButton.dataset.writingTopic);

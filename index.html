@@ -9,14 +9,14 @@
       content="Luyện thi Aptis dễ dàng với bài tập Listening, Reading, Writing và Speaking."
     />
     <title>AptisPractice — Luyện thi Aptis mỗi ngày</title>
-    <link rel="stylesheet" href="styles.css?v=20261126-vocabulary-notebook-1" />
+    <link rel="stylesheet" href="styles.css?v=20261129-reading-part5-instructions-1" />
     <script src="assets/listening-part1.js?v=20261126-listening-q184-194-update-1" defer></script>
     <script src="assets/listening-part2.js?v=20261127-q07-q16-full-audio-1" defer></script>
     <script src="assets/listening-part3.js?v=20261127-listening-p3-q02-q04-q06-title-1" defer></script>
     <script src="assets/listening-part4.js" defer></script>
     <script src="assets/speaking-exams.js?v=20261118-speaking-sets1-20-1" defer></script>
     <script src="assets/guides.js?v=20261119-guide-15" defer></script>
-    <script src="script.js?v=20261127-listening-picker-parts-2" defer></script>
+    <script src="script.js?v=20261129-reading-part5-instructions-1" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -50,7 +50,7 @@
           </div>
           <div class="skill-stats" aria-label="Số lượng bài luyện tập">
             <span class="stat-pill listening-pill">Listening: <strong>Part 1: 194 câu · Part 2: 16 bài · Part 3: 16 bài · Part 4: 30 bài</strong></span>
-            <span class="stat-pill reading-pill">Reading: <strong>22 bài</strong></span>
+            <span class="stat-pill reading-pill">Reading: <strong>24 bài</strong></span>
             <span class="stat-pill writing-pill">Writing: <strong>30 chủ đề</strong></span>
             <span class="stat-pill speaking-pill">Speaking: <strong>20 đề</strong></span>
           </div>
@@ -91,7 +91,7 @@
               <span class="card-arrow" aria-hidden="true">→</span>
               <span class="skill-title">Reading</span>
               <span class="skill-subtitle">Kỹ năng đọc hiểu</span>
-              <span class="skill-meta">22 bài · 4 Part</span>
+              <span class="skill-meta">24 bài · 4 Part</span>
             </button>
             <button class="skill-card writing-card" type="button" data-start="Writing">
               <span class="icon-box icon-pink">
@@ -143,7 +143,7 @@
               <div><span>Part 1</span><span>4 bài</span></div>
               <div><span>Part 2–3</span><span>10 bài</span></div>
               <div><span>Part 4</span><span>5 bài</span></div>
-              <div><span>Part 5</span><span>3 bài</span></div>
+              <div><span>Part 5</span><span>5 bài</span></div>
             </div>
             <div class="overview-column">
               <h3>Writing</h3>
@@ -288,7 +288,7 @@
                 <p>Kỹ năng đọc hiểu · chọn Part để luyện</p>
               </div>
             </div>
-            <span class="reading-total-pill">22 bài</span>
+            <span class="reading-total-pill">24 bài</span>
           </div>
 
           <div class="reading-parts-heading">
@@ -343,26 +343,30 @@
             </span>
             <div>
               <h1>Writing</h1>
-              <p>Kỹ năng viết · thi thử toàn bộ 4 Part, 50 phút</p>
+              <p id="writingHeroSubtitle">Kỹ năng viết · thi thử toàn bộ 4 Part, 50 phút</p>
             </div>
           </div>
           <div class="writing-badges" aria-label="Thông tin bài thi">
             <span class="reading-total-pill">30 chủ đề</span>
-            <span class="reading-total-pill">50 phút / bài</span>
+            <span class="reading-total-pill" id="writingTimeBadge">50 phút / bài</span>
           </div>
         </div>
 
         <section class="writing-start-banner" aria-labelledby="writingStartTitle">
           <span class="writing-banner-icon" aria-hidden="true">✎</span>
-          <div>
+          <div class="writing-start-copy">
             <h2 id="writingStartTitle">Thi thử Writing</h2>
-            <p>Chọn một chủ đề để làm lần lượt cả 4 Part trong 50 phút. Các Part chưa có đề từ video nguồn sẽ được đánh dấu rõ.</p>
+            <p id="writingStartDescription">Chọn một chủ đề để làm lần lượt cả 4 Part trong 50 phút. Các Part chưa có đề từ video nguồn sẽ được đánh dấu rõ.</p>
+          </div>
+          <div class="writing-mode-control">
+            <button class="writing-no-timer-toggle" type="button" id="writingNoTimerToggle" aria-pressed="false">Không tính thời gian</button>
+            <span class="writing-timer-mode-status" id="writingTimerModeStatus" role="status" aria-live="polite">Đang áp dụng thời gian 50 phút.</span>
           </div>
         </section>
 
         <div class="writing-topics-heading">
           <h2>Chọn chủ đề</h2>
-          <span>30 chủ đề · 4 Part · 50 phút</span>
+          <span id="writingTopicModeSummary">30 chủ đề · 4 Part · 50 phút</span>
         </div>
         <div class="writing-topic-grid" id="writingTopicGrid"></div>
       </section>
