@@ -39,7 +39,7 @@ const readingGapTask = (number, title, sentences, explanation) => `
   </section>
 `;
 
-const readingOrderTask = (number, title, sentences, correctOrder, explanationTitle, openingSentence = "", prompt = "Write a short text (20-30 words).") => `
+const readingOrderTask = (number, title, sentences, correctOrder, explanationTitle, openingSentence = "", prompt = "Write a short text (20-30 words).", answerNote = "", answerDetails = {}) => `
   <section class="reading-order-exercise-card" data-reading-order aria-label="Reading Part 2–3 question ${number}: ${title}">
     <div class="reading-order-prompt">
       <strong>${prompt}</strong>
@@ -81,8 +81,8 @@ const readingOrderTask = (number, title, sentences, correctOrder, explanationTit
     </div>
     <div class="prompt-card">
       <strong>Thứ tự đúng</strong>
-      <ol class="reading-order-answer-key">
-        ${openingSentence ? `<li>0. ${openingSentence}</li>` : ""}
+      <ol class="reading-order-answer-key" start="${openingSentence ? "0" : "1"}">
+        ${openingSentence ? `<li>${answerDetails.openingAnswerText || openingSentence}</li>` : ""}
         ${correctOrder.map((sentenceIndex) => {
           const sentence = sentences[sentenceIndex];
           return `<li>${sentence.answerText || sentence.text}</li>`;
@@ -90,9 +90,11 @@ const readingOrderTask = (number, title, sentences, correctOrder, explanationTit
       </ol>
       <h3>Giải thích đáp án</h3>
       <strong class="reading-order-explanation-title">${explanationTitle}</strong>
+      ${answerNote ? `<p class="reading-order-explanation-note">${answerNote}</p>` : ""}
+      ${answerDetails.openingExplanationHtml || ""}
       ${correctOrder.map((sentenceIndex) => {
         const sentence = sentences[sentenceIndex];
-        return `<p>${sentence.answerText || sentence.text}${sentence.translation ? `<br />${sentence.translation}` : ""}</p>`;
+        return sentence.explanationHtml || `<p>${sentence.answerText || sentence.text}${sentence.translation ? `<br />${sentence.translation}` : ""}</p>`;
       }).join("")}
     </div>
   </section>
@@ -1784,6 +1786,42 @@ const readingPart23Questions = [
       { text: "For end of term project, you need to choose at least 2 of these", translation: "Bài tập cuối kỳ bạn cần chọn ít nhất hai trong số các phần này." },
     ], [4, 3, 2, 1, 0], "End of term project - Bài tập cuối kỳ", "This semester we have studied several chapters about local history in the class"),
   },
+  {
+    kicker: "Reading · Part 2–3",
+    title: "Visit a library",
+    available: true,
+    correctOrder: [1, 2, 0, 3, 4],
+    body: readingOrderTask(11, "Visit a library", [
+      {
+        text: "If the book has a red sticker on it, you have one day to read it.",
+        translation: "Nếu cuốn sách có nhãn dán màu đỏ, bạn có một ngày để đọc nó.",
+        explanationHtml: "<p class=\"reading-order-source-explanation-line\">3. If the book has a <strong>red sticker</strong> on it, you have one day to read it.<br />Nếu cuốn sách có nhãn dán màu đỏ, bạn có một ngày để đọc nó.</p><p class=\"reading-order-source-explanation-cue\"><strong>Red sticker:</strong> giới thiệu quy định đối với sách có nhãn đỏ.</p>",
+      },
+      {
+        text: "First, you will need to write your name and address on the library card.",
+        translation: "Trước tiên, bạn cần viết tên và địa chỉ của mình lên thẻ thư viện.",
+        explanationHtml: "<p class=\"reading-order-source-explanation-line\">1. First, you will need to write your <strong>name and address</strong> on the library card.<br />Trước tiên, bạn cần viết tên và địa chỉ của mình lên thẻ thư viện.</p><p class=\"reading-order-source-explanation-cue\"><strong>First:</strong> bắt đầu hướng dẫn sử dụng thẻ thư viện.</p>",
+      },
+      {
+        text: "You must show this to a member of staff each time you want to borrow a book.",
+        translation: "Bạn phải xuất trình thẻ này cho nhân viên mỗi khi muốn mượn sách.",
+        explanationHtml: "<p class=\"reading-order-source-explanation-line\">2. You must show this to a <strong>member of staff</strong> each time you want to borrow a book.<br />Bạn phải xuất trình thẻ này cho nhân viên mỗi khi muốn mượn sách.</p><p class=\"reading-order-source-explanation-cue\"><strong>Show this:</strong> đề cập đến thẻ thư viện ở câu trước.</p>",
+      },
+      {
+        text: "You must return such books to the library on time to avoid a fine.",
+        translation: "Bạn phải trả những cuốn sách này cho thư viện đúng hạn để tránh bị phạt.",
+        explanationHtml: "<p class=\"reading-order-source-explanation-line\">4. You must return such books to the library on time to <strong>avoid a fine.</strong><br />Bạn phải trả những cuốn sách này cho thư viện đúng hạn để tránh bị phạt.</p><p class=\"reading-order-source-explanation-cue\"><strong>Such books:</strong> đề cập đến những cuốn sách có nhãn đỏ.</p>",
+      },
+      {
+        text: "You need to pay any such fines before you can borrow another book.",
+        translation: "Bạn cần thanh toán các khoản phạt đó trước khi có thể mượn một cuốn sách khác.",
+        explanationHtml: "<p class=\"reading-order-source-explanation-line\">5. You need to <strong>pay any such fines</strong> before you can borrow another book.<br />Bạn cần thanh toán các khoản phạt đó trước khi có thể mượn một cuốn sách khác.</p><p class=\"reading-order-source-explanation-cue\"><strong>Such fines:</strong> đề cập đến khoản phạt do trả sách quá hạn.</p>",
+      },
+    ], [1, 2, 0, 3, 4], "Visit a library - Đến thư viện", "When using your new library card, please follow these instructions.", "Visit a library (các bạn thi ở miền Bắc chưa cần học - đề vẫn đang kiểm chứng thêm nhé)", "Lưu ý: nguồn chưa có đáp án chính thức. Thứ tự dưới đây được suy luận từ mạch liên kết giữa các câu và đang được kiểm chứng. Các bạn thi ở miền Bắc chưa cần học - đề vẫn đang kiểm chứng thêm.", {
+      openingAnswerText: "When using your new library card, please follow these instructions. (câu cho sẵn)",
+      openingExplanationHtml: "<p class=\"reading-order-source-explanation-line\">0. When using your new library card, please follow these instructions. (câu cho sẵn)<br />Khi sử dụng thẻ thư viện mới, vui lòng làm theo những hướng dẫn sau.</p>",
+    }),
+  },
 ];
 
 const readingPart4Questions = [
@@ -2203,7 +2241,7 @@ const readingParts = [
     heading: "Reading · Part 2–3",
     title: "Reading Practice - Part 2-3",
     description: "Sắp xếp các câu theo đúng thứ tự",
-    count: 10,
+    count: 11,
   },
   {
     id: "4",
@@ -4400,7 +4438,7 @@ const openReadingPart = (partId) => {
       ? "Làm lần lượt 5 bài. Mỗi bài gồm 4 đoạn ý kiến và 7 câu hỏi ghép người phù hợp."
       : part.id === "5"
         ? "Làm lần lượt 5 bài. Mỗi bài gồm 7 đoạn văn cần ghép với tiêu đề phù hợp."
-        : "Làm lần lượt 10 bài. Video đã gửi có nội dung chi tiết cho câu 1–5; các câu còn lại chưa có đủ dữ liệu.";
+        : "Làm lần lượt 11 bài. Nội dung chi tiết hiện có đến câu 11.";
   readingQuestionTotal.textContent = `${part.count} bài`;
 
   if (questions.length > 0) {

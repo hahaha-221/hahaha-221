@@ -3076,6 +3076,26 @@ p {
   line-height: 1.5;
 }
 
+.reading-order-feedback .prompt-card p.reading-order-explanation-note {
+  color: #4a5870;
+  font-style: italic;
+  margin: 6px 0;
+  line-height: 1.6;
+}
+
+.reading-order-feedback .prompt-card p strong {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.reading-order-feedback .prompt-card p.reading-order-source-explanation-line,
+.reading-order-feedback .prompt-card p.reading-order-source-explanation-cue {
+  margin: 6px 0;
+  line-height: 1.6;
+}
+
 .reading-order-feedback .reading-order-explanation-title {
   color: #334159;
   font-size: 13px;
