@@ -3302,6 +3302,10 @@ p {
   color: #34425a;
 }
 
+.reading-matching-explanations .reading-matching-explanation strong {
+  font-size: inherit;
+}
+
 .reading-matching-explanation ul {
   display: grid;
   gap: 4px;
@@ -3444,6 +3448,12 @@ p {
   color: #46536a;
   font-size: 12px;
   line-height: 1.5;
+}
+
+.prompt-card .reading-heading-explanation strong {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
 }
 
 .reading-unavailable-task {

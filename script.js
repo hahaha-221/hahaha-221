@@ -89,7 +89,7 @@ const readingOrderTask = (number, title, sentences, correctOrder, explanationTit
         }).join("")}
       </ol>
       <h3>Giải thích đáp án</h3>
-      <strong class="reading-order-explanation-title">${explanationTitle}</strong>
+      ${explanationTitle ? `<strong class="reading-order-explanation-title">${explanationTitle}</strong>` : ""}
       ${answerNote ? `<p class="reading-order-explanation-note">${answerNote}</p>` : ""}
       ${answerDetails.openingExplanationHtml || ""}
       ${correctOrder.map((sentenceIndex) => {
@@ -144,7 +144,7 @@ const readingMatchingTask = (number, title, people, questions, answers, explanat
         ${explanations.map((explanation) => `
           <article class="reading-matching-explanation">
             <p class="reading-matching-explanation-lead"><strong>${explanation.name}:</strong> ${explanation.lead}</p>
-            <p class="reading-matching-explanation-translation">${explanation.translation}</p>
+            ${explanation.translation ? `<p class="reading-matching-explanation-translation">${explanation.translation}</p>` : ""}
             <ul>${explanation.points.map((point) => `<li>${point}</li>`).join("")}</ul>
           </article>
         `).join("")}
@@ -1622,6 +1622,21 @@ const skills = {
           <p>4. Everyday I talk to many (people/animals/trees).<br />Mỗi ngày tôi nói chuyện với nhiều người</p>
           <p>5. I am on my holiday and I'm excited that I can (art/play/visit) you soon.<br />Tôi đang đi nghỉ và rất vui vì sắp được đến thăm bạn</p>`),
       },
+      {
+        kicker: "Reading · Part 1",
+        title: "Choose the word that fits in the gap 01",
+        body: readingGapTask(5, "Choose the word that fits in the gap 01", [
+          { before: "The weather is ", after: "", options: ["big", "great", "blue"], answer: "great" },
+          { before: "We are on the ", after: ".", options: ["boat", "sand", "rain"], answer: "boat" },
+          { before: "We eat dinner; ", after: " we go to church.", options: ["long", "but", "then"], answer: "then" },
+          { before: "We are going to ", after: " around.", options: ["drive", "ride", "cook"], answer: "drive" },
+          { before: "I hope the weather isn't ", after: " hot.", options: ["such", "too", "to"], answer: "too" },
+        ], `<p>The weather is <strong>great.</strong></p>
+          <p>We are on the <strong>boat.</strong></p>
+          <p>We eat dinner; <strong>then</strong> we go to church.</p>
+          <p>We are going to <strong>drive</strong> around.</p>
+          <p>I hope the weather isn't <strong>too</strong> hot.</p>`),
+      },
     ],
   },
   Writing: {
@@ -1821,6 +1836,145 @@ const readingPart23Questions = [
       openingAnswerText: "When using your new library card, please follow these instructions. (câu cho sẵn)",
       openingExplanationHtml: "<p class=\"reading-order-source-explanation-line\">0. When using your new library card, please follow these instructions. (câu cho sẵn)<br />Khi sử dụng thẻ thư viện mới, vui lòng làm theo những hướng dẫn sau.</p>",
     }),
+  },
+  {
+    kicker: "Reading · Part 2–3",
+    title: "Repairs to the Main Road",
+    available: true,
+    correctOrder: [2, 0, 3, 4, 1],
+    body: readingOrderTask(12, "Repairs to the Main Road", [
+      {
+        text: "During that period, it was hard to enter the city because motorists had to travel along smaller roads.",
+        explanationHtml: "<p>2. During that period, it was hard to enter the city because motorists had to travel <strong>along smaller roads.</strong></p><p><em>Trong khoảng thời gian đó, việc đi vào thành phố gặp nhiều khó khăn vì các tài xế phải sử dụng những con đường nhỏ hơn.</em></p>",
+      },
+      {
+        text: "Another problem was that drivers were not allowed to drive as fast on these roads as on the main road.",
+        explanationHtml: "<p>5. <strong>Another problem</strong> was that drivers were not allowed to <strong>drive as fast</strong> on these roads as on the main road.</p><p><em>Vấn đề còn lại là giới hạn tốc độ trên những con đường này thấp hơn so với đường chính.</em></p>",
+      },
+      {
+        text: "The work lasted for six months.",
+        explanationHtml: "<p>1. <strong>The work lasted for six months.</strong></p><p><em>Công việc này kéo dài sáu tháng.</em></p>",
+      },
+      {
+        text: "Using these roads caused two main problems for drivers.",
+        explanationHtml: "<p>3. Using these roads <strong>caused two main problems</strong> for drivers.</p><p><em>Việc sử dụng những con đường này gây ra hai vấn đề chính cho các tài xế.</em></p>",
+      },
+      {
+        text: "The first was that drivers often faced long delays. The first issue was that drivers often encountered long delays.",
+        explanationHtml: "<p>4. The first was that drivers often faced long delays. The first issue was that drivers often encountered <strong>long delays.</strong></p><p><em>Vấn đề thứ nhất là các tài xế thường phải đối mặt với tình trạng chậm trễ kéo dài.</em></p>",
+      },
+    ], [2, 0, 3, 4, 1], "", "", ""),
+  },
+  {
+    kicker: "Reading · Part 2–3",
+    title: "Haworth and the Brontë Sisters",
+    available: true,
+    correctOrder: [4, 3, 2, 1, 0],
+    body: readingOrderTask(13, "Haworth and the Brontë Sisters", [
+      { text: "These days, following their visit to the house, visitors can purchase souvenirs at the museum shop." },
+      { text: "It sells many items and products..." },
+      { text: "The museum moved to the house where the sisters once lived in 1928, and it is now open to visitors from Wednesday to Sunday." },
+      { text: "The popularity of the sisters' literary works prompted the creation of the first Brontë museum in Haworth in 1895." },
+      { text: "Those authors were Charlotte, Emily and Anne Brontë, living in a small house with a garden." },
+    ], [4, 3, 2, 1, 0], "", "Haworth, a small town in northern England, attracts thousands of tourists.", ""),
+  },
+  {
+    kicker: "Reading · Part 2–3",
+    title: "How to Make Fresh Fruit Juice",
+    available: true,
+    correctOrder: [1, 4, 2, 0, 3],
+    body: readingOrderTask(14, "How to Make Fresh Fruit Juice", [
+      { text: "Then, pour the strained juice into a glass and serve it." },
+      { text: "A fruit smoothie is a perfect drink to enjoy during the summer." },
+      { text: "Next, cut an orange into similar-sized pieces and put all the fruit into a blender." },
+      { text: "Add some ice if it's too sweet for you." },
+      { text: "First, cut an apple into small pieces" },
+    ], [1, 4, 2, 0, 3], "", "", ""),
+  },
+  {
+    kicker: "Reading · Part 2–3",
+    title: "Traffic Problems",
+    available: true,
+    correctOrder: [0, 3, 1, 4, 2],
+    body: readingOrderTask(15, "Traffic Problems", [
+      {
+        text: "They were out of order for several hours, and the traffic was moving very slowly.",
+        explanationHtml: "<p>1. They were <strong>out of order</strong> for several hours, and the traffic was <strong>moving very slowly.</strong></p><p><em>→ Đèn giao thông bị hỏng trong vài giờ, và giao thông di chuyển rất chậm.</em></p>",
+      },
+      {
+        text: "As a result of the delays, many people were not able to get to work on time.",
+        explanationHtml: "<p>3. As a result of the delays, many people were <strong>not able to get to work on time.</strong></p><p><em>→ Do tình trạng chậm trễ, nhiều người đã không thể đến nơi làm việc đúng giờ.</em></p>",
+      },
+      {
+        text: "Therefore, there was no further delay, and people could get home after work.",
+        explanationHtml: "<p>5. Therefore, there was no further delay, and people could <strong>get home after work.</strong></p><p><em>→ Vì vậy, không còn tình trạng chậm trễ nào nữa, và mọi người có thể về nhà sau giờ làm việc.</em></p>",
+      },
+      {
+        text: "This caused a long delay on the roads.",
+        explanationHtml: "<p>2. This <strong>caused a long delay</strong> on the roads.</p><p><em>→ Điều này đã gây ra tình trạng ùn tắc kéo dài trên các tuyến đường.</em></p>",
+      },
+      {
+        text: "Fortunately, by the evening, the traffic lights worked again.",
+        explanationHtml: "<p>4. Fortunately, by the evening, the <strong>traffic lights worked again.</strong></p><p><em>→ May mắn thay, đến buổi tối, đèn giao thông đã hoạt động trở lại.</em></p>",
+      },
+    ], [0, 3, 1, 4, 2], "", "", ""),
+  },
+  {
+    kicker: "Reading · Part 2–3",
+    title: "Instruction for end of term report",
+    available: true,
+    correctOrder: [2, 4, 1, 0, 3],
+    body: readingOrderTask(16, "Instruction for end of term report", [
+      { text: "When you have finished your report, correct all mistakes." },
+      { text: "You should also include a list of books that you use for reference." },
+      { text: "Before you start to write your report, you should look at websites for the information you need." },
+      { text: "After you make the corrections, send your report by email." },
+      { text: "Remember to save links to websites and include them in your report." },
+    ], [2, 4, 1, 0, 3], "", "", "Instruction for end of term report", ""),
+  },
+  {
+    kicker: "Reading · Part 2–3",
+    title: "Submitting a Job Application Online",
+    available: true,
+    correctOrder: [0, 1, 3, 2, 4],
+    body: readingOrderTask(17, "Submitting a Job Application Online", [
+      {
+        text: "The form is divided into several sections.",
+        explanationHtml: "<p>1. The form is <strong>divided into several sections.</strong></p><p><em>Mẫu đơn được chia thành nhiều phần.</em></p>",
+      },
+      {
+        text: "In the first section, enter your personal information.",
+        explanationHtml: "<p>2. In the first section, enter your <strong>personal information.</strong></p><p><em>Trong phần đầu tiên, hãy điền thông tin cá nhân của bạn.</em></p>",
+      },
+      {
+        text: "Click the ‘Submit’ button.",
+        explanationHtml: "<p>4. <strong>Click the ‘Submit’ button.</strong></p><p><em>Nhấn vào nút nộp.</em></p>",
+      },
+      {
+        text: "You should also include details of your previous work experience, names of your previous employers and the positions you held.",
+        explanationHtml: "<p>3. You should also include details of your <strong>previous work experience</strong>, names of your previous employers and the positions you held.</p><p><em>Bạn cũng cần cung cấp thông tin về kinh nghiệm làm việc trước đây, tên những công ty bạn từng làm việc và các vị trí công việc bạn đã đảm nhiệm.</em></p>",
+      },
+      {
+        text: "Once you have submitted your application, you will receive a confirmation email.",
+        explanationHtml: "<p>5. Once you have submitted your application, you will <strong>receive a confirmation email.</strong></p><p><em>Sau khi gửi đơn ứng tuyển, bạn sẽ nhận được một email xác nhận.</em></p>",
+      },
+    ], [0, 1, 3, 2, 4], "", "To apply for a job with us, visit our website and access the application form.", "Submitting a Job Application Online", "", {
+      openingAnswerText: "To apply for a job with us, visit our website and access the application form.",
+      openingExplanationHtml: "<p>0. To apply for a job with us, visit our website and access the <strong>application form.</strong></p><p><em>Để ứng tuyển vào một vị trí công việc tại công ty chúng tôi, hãy truy cập trang web và mở đơn ứng tuyển.</em></p>",
+    }),
+  },
+  {
+    kicker: "Reading · Part 2–3",
+    title: "Getting to the hotel",
+    available: true,
+    correctOrder: [1, 2, 3, 4, 0],
+    body: readingOrderTask(18, "Getting to the hotel", [
+      { text: "After turning left, continue straight until you reach the hotel." },
+      { text: "The color of the hotel building." },
+      { text: "To get there, go down to the basement and get your motorbike." },
+      { text: "On the way, follow the road signs and continue straight for about three kilometers towards the hotel." },
+      { text: "When you see two coffee shops, turn left." },
+    ], [1, 2, 3, 4, 0], "", "", "Getting to the hotel", ""),
   },
 ];
 
@@ -2050,6 +2204,106 @@ const readingPart4Questions = [
       },
     ]),
   },
+  {
+    kicker: "Reading · Part 4",
+    title: "Using the Internet/ Technology (ưu tiên học từ này đến hết)",
+    available: true,
+    questionCount: 7,
+    body: readingMatchingTask(6, "Using the Internet", [
+      { name: "A", text: "I moved to a new country and it is challenging to stay in touch with relatives, but thanks to technology, I can now easily contact my family. I rely on technology a lot for this reason, and I believe many people nowadays depend on it too. It makes sense, and I have no issues with that. Technology has made staying connected much more convenient and accessible for all of us." },
+      { name: "B", text: "I work in finance and it is normal for me to use technology to update international banking information and I am an accountant. However, looking at the screen for too long makes my eyes hurt. Also, using my phone for extended periods before bedtime affects my sleep, so I avoid it after 9 p.m. to ensure a good night's rest." },
+      { name: "C", text: "Our family uses technology a lot. My sister called mom even inside the house! Although my dad told us not to use the phone at night, I use it anyway. I find it convenient to watch movies and listen to music. I also use it to play games with friends. My friends always have the most updated games, which puts pressure on me to buy the latest as soon as I can. I don't want to lag behind them." },
+      { name: "D", text: "I am a professional painter, which is not traditionally connected to technology, but perhaps I will use it more in the future. I have a laptop at home. Whenever I use it, my daughter becomes really interested, so I have to keep it locked away. Although some of my friends are keen on let children exposed to technology, I think it would have effect on their brain development." },
+    ], [
+      "Advise against using technology before going to sleep",
+      "Buy the latest technology products",
+      "Use technology to communicate with family",
+      "Children shouldn't use technology",
+      "Use technology for entertainment",
+      "Believes that people depend too much on technology",
+      "Use technology for work purposes",
+    ], ["B", "C", "A", "D", "C", "A", "B"], [
+      { name: "A", lead: "I moved to a new country and it is challenging to stay in touch with relatives, but thanks to technology, I can now easily contact my family. I rely on technology a lot for this reason, and I believe many people nowadays depend on it too. It makes sense, and I have no issues with that. Technology has made staying connected much more convenient and accessible for all of us.", translation: "", points: ["<strong>Use technology to communicate with family</strong>", "<strong>Believes that people depend too much on technology</strong>"] },
+      { name: "B", lead: "I work in finance and it is normal for me to use technology to update international banking information and I am an accountant. However, looking at the screen for too long makes my eyes hurt. Also, using my phone for extended periods before bedtime affects my sleep, so I avoid it after 9 p.m. to ensure a good night's rest.", translation: "", points: ["<strong>Advise against using technology before going to sleep</strong>", "<strong>Use technology for work purposes</strong>"] },
+      { name: "C", lead: "Our family uses technology a lot. My sister called mom even inside the house! Although my dad told us not to use the phone at night, I use it anyway. I find it convenient to watch movies and listen to music. I also use it to play games with friends. My friends always have the most updated games, which puts pressure on me to buy the latest as soon as I can. I don't want to lag behind them.", translation: "", points: ["<strong>Buy the latest technology products</strong>", "<strong>Use technology for entertainment</strong>"] },
+      { name: "D", lead: "I am a professional painter, which is not traditionally connected to technology, but perhaps I will use it more in the future. I have a laptop at home. Whenever I use it, my daughter becomes really interested, so I have to keep it locked away. Although some of my friends are keen on let children exposed to technology, I think it would have effect on their brain development.", translation: "", points: ["<strong>Children shouldn't use technology</strong>"] },
+    ]),
+  },
+  {
+    kicker: "Reading · Part 4",
+    title: "Eating and Cooking",
+    available: true,
+    questionCount: 7,
+    body: readingMatchingTask(7, "Eating and cooking", [
+      { name: "A", text: "As a child, I always enjoyed eating with friends, whether it was at family gatherings or simple meals after school. Sharing food was a way for me to bond with people, and it still brings back happy memories. I believe that the company makes the meal more enjoyable and turns any ordinary dish into a special occasion." },
+      { name: "B", text: "A few years ago, I used to eat out a lot, but I realized I needed to save money on eating. Now, I prefer to eat alone, where I can enjoy my meal in peace without distractions. Eating alone allows me to focus on the taste and quality of the food without the need for conversation." },
+      { name: "C", text: "Going to a restaurant is exciting because I like a wide variety of food, and I'm always eager to try new dishes from different cultures. I'm also taking a cookery course to improve my skills, so I can recreate some of my favorite meals at home and expand my culinary knowledge." },
+      { name: "D", text: "Fast food is nowhere near as good as home-cooked food because it feels healthier and more comforting than eating out. However, I just eat a few types of food, sticking to simple, familiar dishes that I know I'll enjoy. I'm not very adventurous when it comes to trying new things, but I appreciate the comfort of my favorite meals." },
+    ], [
+      "Prefers to eat home-cooked food",
+      "Likes a wide variety of food",
+      "Need to save money on eating",
+      "Only eats a few types of food",
+      "Enjoys eating alone",
+      "Enjoy eating with friends",
+      "Taking a cookery course",
+    ], ["D", "C", "B", "D", "B", "A", "C"], [
+      { name: "A", lead: "As a child, I always enjoyed eating with friends, whether it was at family gatherings or simple meals after school. Sharing food was a way for me to bond with people, and it still brings back happy memories. I believe that the company makes the meal more enjoyable and turns any ordinary dish into a special occasion.", translation: "", points: ["<strong>Enjoy eating with friends</strong>"] },
+      { name: "B", lead: "A few years ago, I used to eat out a lot, but I realized I needed to save money on eating. Now, I prefer to eat alone, where I can enjoy my meal in peace without distractions. Eating alone allows me to focus on the taste and quality of the food without the need for conversation.", translation: "", points: ["<strong>Need to save money on eating</strong>", "<strong>Enjoys eating alone</strong>"] },
+      { name: "C", lead: "Going to a restaurant is exciting because I like a wide variety of food, and I'm always eager to try new dishes from different cultures. I'm also taking a cookery course to improve my skills, so I can recreate some of my favorite meals at home and expand my culinary knowledge.", translation: "", points: ["<strong>Likes a wide variety of food</strong>", "<strong>Taking a cookery course</strong>"] },
+      { name: "D", lead: "Fast food is nowhere near as good as home-cooked food because it feels healthier and more comforting than eating out. However, I just eat a few types of food, sticking to simple, familiar dishes that I know I'll enjoy. I'm not very adventurous when it comes to trying new things, but I appreciate the comfort of my favorite meals.", translation: "", points: ["<strong>Prefers to eat home-cooked food</strong>", "<strong>Only eats a few types of food</strong>"] },
+    ]),
+  },
+  {
+    kicker: "Reading · Part 4",
+    title: "The Way People Spend Their Money",
+    available: true,
+    questionCount: 7,
+    body: readingMatchingTask(8, "The Way People Spend Their Money", [
+      { name: "A", text: "I'm putting a little of each pay cheque towards a second-hand bike. Until I can afford it, I take the bus, though a staff discount keeps the fare down. I still meet friends for dinner or a film, but we try to go when there's an offer. My real weakness is buying things just because they're reduced. I've never opened the sandwich maker I bought last winter, and the exercise bands I ordered in January are still in their wrapping. Both seemed like bargains at the time." },
+      { name: "B", text: "I take the train into town on Saturdays, but an off-peak return costs very little. I often stay for dinner, and a single meal with friends can cost more than all my weekday lunches put together. I keep an eye on the price of cinema tickets and usually wait for films to come out online. For a museum show I'm less careful. I'll pay to see a visiting collection even if the galleries next door are free. Last month I bought tickets to four different shows." },
+      { name: "C", text: "I go to the occasional museum exhibition and sometimes share a meal with friends before a show. We usually split a pizza, and I walk home if it's light enough. I've looked at prices for a new phone, but I haven't started putting any money aside. Most of what I have left after bills goes on comedy nights, live music and late films. The tickets don't always look expensive on their own, which is why I'm surprised by the total when I check my account." },
+      { name: "D", text: "I used to have dinner out with friends on Fridays. I still see them most weeks, but now I cook at home and ask them to bring something to share. We watch a film afterwards if there's one we can stream for free. I visit exhibitions when there's no admission charge. The one thing I struggle to cut back on is getting to work. I need both a bus and a train each way, and even with a monthly pass the fares take up a large part of my wages." },
+    ], [
+      "Who spends a lot of money on entertainment?",
+      "Who spends a lot of money on restaurant meals?",
+      "Who is saving up money to buy something?",
+      "Who spends a lot of money on public transport?",
+      "Who wastes money on items that end up never being used?",
+      "Who spends a lot of money on exhibitions?",
+      "Who cooks at home to spend less on eating out?",
+    ], ["C", "B", "A", "D", "A", "B", "D"], [
+      { name: "A", lead: "I'm putting a little of each pay cheque towards a second-hand bike. Until I can afford it, I take the bus, though a staff discount keeps the fare down. I still meet friends for dinner or a film, but we try to go when there's an offer. My real weakness is buying things just because they're reduced. I've never opened the sandwich maker I bought last winter, and the exercise bands I ordered in January are still in their wrapping. Both seemed like bargains at the time.", translation: "", points: ["<strong>Who is saving up money to buy something?</strong>", "<strong>Who wastes money on items that end up never being used?</strong>"] },
+      { name: "B", lead: "I take the train into town on Saturdays, but an off-peak return costs very little. I often stay for dinner, and a single meal with friends can cost more than all my weekday lunches put together. I keep an eye on the price of cinema tickets and usually wait for films to come out online. For a museum show I'm less careful. I'll pay to see a visiting collection even if the galleries next door are free. Last month I bought tickets to four different shows.", translation: "", points: ["<strong>Who spends a lot of money on restaurant meals?</strong>", "<strong>Who spends a lot of money on exhibitions?</strong>"] },
+      { name: "C", lead: "I go to the occasional museum exhibition and sometimes share a meal with friends before a show. We usually split a pizza, and I walk home if it's light enough. I've looked at prices for a new phone, but I haven't started putting any money aside. Most of what I have left after bills goes on comedy nights, live music and late films. The tickets don't always look expensive on their own, which is why I'm surprised by the total when I check my account.", translation: "", points: ["<strong>Who spends a lot of money on entertainment?</strong>"] },
+      { name: "D", lead: "I used to have dinner out with friends on Fridays. I still see them most weeks, but now I cook at home and ask them to bring something to share. We watch a film afterwards if there's one we can stream for free. I visit exhibitions when there's no admission charge. The one thing I struggle to cut back on is getting to work. I need both a bus and a train each way, and even with a monthly pass the fares take up a large part of my wages.", translation: "", points: ["<strong>Who spends a lot of money on public transport?</strong>", "<strong>Who cooks at home to spend less on eating out?</strong>"] },
+    ]),
+  },
+  {
+    kicker: "Reading · Part 4",
+    title: "Healthy Meals (học hiểu)",
+    available: true,
+    questionCount: 7,
+    body: readingMatchingTask(9, "Healthy Meals", [
+      { name: "Jonathan", text: "I have never been particularly concerned about following a strict diet. If I feel like having a slice of chocolate cake or a large pizza, I simply have it. My friends frequently suggest that I cut down on certain foods, but I prefer to make my own decisions rather than let their opinions influence my choices. I believe enjoying food is one of life's greatest pleasures, although I occasionally try to include more vegetables in my diet." },
+      { name: "Lisa", text: "There is so much conflicting information about nutrition on social media that I find it difficult to know what to believe. Whenever I consider changing my diet, I rely exclusively on recommendations from qualified nutritionists rather than friends or online influencers. I also believe that understanding nutrition from an early age is essential. Schools should introduce practical lessons that teach young people how to prepare balanced dishes instead of expecting them to develop good eating habits by themselves." },
+      { name: "Kay", text: "Preparing food in my own kitchen gives me complete control over the ingredients I use. Even on special occasions, I prefer inviting friends to my house rather than visiting a restaurant. I cannot remember the last time I purchased a meal prepared outside my home, and I make a point of avoiding doing so. Regardless of how busy my schedule becomes, I have breakfast, lunch and dinner without adding or skipping any meals. Maintaining this routine helps me manage my energy throughout the day." },
+      { name: "Grace", text: "Since becoming interested in nutrition several years ago, I have enjoyed sharing what I have discovered with those around me. Whenever my colleagues complain about feeling tired, I encourage them to include more fresh vegetables and whole grains in their diets. I regularly suggest healthier alternatives to the snacks my friends usually buy. However, I understand that everyone's nutritional requirements are different, so I am always willing to reconsider my own eating habits when someone offers a sensible suggestion." },
+    ], [
+      "Who only follows dietary advice from experts?",
+      "Who often gives others advice on healthy eating?",
+      "Who eats whatever they like?",
+      "Who always eats the same number of meals each day?",
+      "Who never eats out?",
+      "Who does not listen to other people's advice?",
+      "Who thinks students should learn about healthy meals?",
+    ], ["Lisa", "Grace", "Jonathan", "Kay", "Kay", "Jonathan", "Lisa"], [
+      { name: "Jonathan", lead: "I have never been particularly concerned about following a strict diet. <strong>If I feel like having a slice of chocolate cake or a large pizza, I simply have it.</strong> My friends frequently suggest that I cut down on certain foods, <strong>but I prefer to make my own decisions rather than let their opinions influence my choices.</strong> I believe enjoying food is one of life's greatest pleasures, although I occasionally try to include more vegetables in my diet.", translation: "", points: ["<strong>Who eats whatever they like?</strong>", "<strong>Who does not listen to other people's advice?</strong>"] },
+      { name: "Lisa", lead: "There is so much conflicting information about nutrition on social media that I find it difficult to know what to believe. Whenever I consider changing my diet, <strong>I rely exclusively on recommendations from qualified nutritionists rather than friends or online influencers.</strong> I also believe that understanding nutrition from an early age is essential. <strong>Schools should introduce practical lessons that teach young people how to prepare balanced dishes</strong> instead of expecting them to develop good eating habits by themselves.", translation: "", points: ["<strong>Who only follows dietary advice from experts?</strong>", "<strong>Who thinks students should learn about healthy meals?</strong>"] },
+      { name: "Kay", lead: "Preparing food in my own kitchen gives me complete control over the ingredients I use. Even on special occasions, I prefer inviting friends to my house rather than visiting a restaurant. I cannot remember the last time I purchased a meal prepared outside my home, <strong>and I make a point of avoiding doing so.</strong> Regardless of how busy my schedule becomes, <strong>I have breakfast, lunch and dinner without adding or skipping any meals.</strong> Maintaining this routine helps me manage my energy throughout the day.", translation: "", points: ["<strong>Who always eats the same number of meals each day?</strong>", "<strong>Who never eats out?</strong>"] },
+      { name: "Grace", lead: "Since becoming interested in nutrition several years ago, I have enjoyed sharing what I have discovered with those around me. Whenever my colleagues complain about feeling tired, I encourage them to include more fresh vegetables and whole grains in their diets. <strong>I regularly suggest healthier alternatives to the snacks my friends usually buy.</strong> However, I understand that everyone's nutritional requirements are different, so I am always willing to reconsider my own eating habits when someone offers a sensible suggestion.", translation: "", points: ["<strong>Who often gives others advice on healthy eating?</strong>"] },
+    ]),
+  },
 ];
 
 const readingPart5Questions = [
@@ -2208,6 +2462,99 @@ const readingPart5Questions = [
       "Important lessons for all of us",
     ], "", "Read the passage quickly. Choose a heading for each numbered paragraph (1–7) from the drop-down box. There is one more heading than you need."),
   },
+  {
+    kicker: "Reading · Part 5",
+    title: "The Rise of Ecotourism",
+    available: true,
+    questionCount: 7,
+    body: readingHeadingTask(6, "The Rise of Ecotourism", "Cô (Choice), Sáu (Started), ít (Industry), bao (Benefits), em (Environmental), tiền (Technology), fở (Future)", [
+      "In the past, accommodation owners might have considered it an unattractive marketing strategy to present the lack of traditional facilities as something guests would willingly pay for. Similarly, it may seem surprising that travellers are prepared to pay higher prices for trips that depend on unpredictable wildlife sightings. Nevertheless, accommodation statistics increasingly indicate that guests are choosing these experiences for their main annual holiday, with many arranging another visit before completing their current stay. What was previously an additional activity during a traditional vacation has now become the central purpose of the holiday for an increasingly diverse range of travelers.",
+      "The introduction of a particular term into tourism publications in the 1980s provides little indication of when travellers actually began undertaking such journeys. Even charging visitors to enter nature reserves was not an entirely new practice, making it difficult to establish a clear historical timeline. A more significant development took place when a small number of tour operators and conservation organisations began allocating a proportion of tourists' payments to preserving the natural habitats that attracted them. Under these initial arrangements, environmental protection was funded directly through tourism activities, establishing a principle that later initiatives would adopt in different ways.",
+      "Conservation holidays may still be promoted using images of a single guide accompanying a small group of tourists, creating the impression that the sector remains small-scale. However, the financial records of businesses providing these experiences reveal a different reality. National travel companies now reserve accommodation in bulk, insurance companies provide specialised coverage for guided wildlife tours, and training organizations generate income by preparing employees for positions that hardly existed a generation ago. While specialist operators previously organized occasional trips, numerous independent businesses can now earn a steady income from the same travel programme.",
+      "Two tourism businesses may report nearly identical revenues despite having significantly different impacts on their surrounding communities. This difference becomes clearer when examining where their money is spent. When maintenance services, food supplies and tour guides are paid for locally, tourists' expenditure can support the livelihoods of households that have no direct interaction with visitors. Accommodation owned by local residents also allows a greater proportion of profits to remain within the community. Therefore, similar sales figures may disguise substantial differences in the financial benefits received by local people.",
+      "A nature reserve may report that almost all visitors follow its regulations, yet it may still be necessary to restrict access. This apparent inconsistency largely arises from assessing visitors' behaviour individually rather than collectively. Successive groups of tourists can repeatedly disturb birds while they are feeding throughout the day, while visitors walking around small puddles gradually expose a wider area of soil to erosion. Individual groups may remain unaware of the environmental damage to which they contribute. Therefore, the frequency, timing and concentration of visits can threaten the very environmental conditions that the regulations were designed to protect.",
+      "A guide once had to rely largely on personal experience when deciding where to take visitors and which areas to avoid. Increasingly, such decisions can be informed by data collected through remote cameras, satellite imagery and electronic tracking devices. These tools allow operators to monitor wildlife movements without approaching animals directly, while digital booking systems can help distribute visitors across different locations and times. The significance of these developments lies not merely in the convenience they offer but in their capacity to reconcile the demands of tourism with the protection of sensitive environments.",
+      "Two tour operators may promote programmes that appear similar while maintaining records of considerably different standards. Currently, these differences often go unnoticed when customers make reservations, as a recognisable label may replace a detailed explanation of actual outcomes. However, this situation is becoming increasingly unsustainable. As tourists and travel agents begin demanding evidence that allows meaningful comparisons, businesses with data collected over several seasons are likely to gain a competitive advantage. Consequently, competition may gradually shift from making convincing promises to demonstrating measurable and long-lasting achievements.",
+    ], [
+      "Growing Industry",
+      "Environmental Concerns",
+      "A Popular Holiday Choice",
+      "Future Predictions",
+      "The Role of Technology",
+      "How It All Started",
+      "Benefits for Local Communities",
+    ], [
+      "A Popular Holiday Choice",
+      "How It All Started",
+      "Growing Industry",
+      "Benefits for Local Communities",
+      "Environmental Concerns",
+      "The Role of Technology",
+      "Future Predictions",
+    ], "Mẹo:<br>Cô (<strong>Choice</strong>), Sáu (<strong>Started</strong>), ít (<strong>Industry</strong>), bao (<strong>Benefits</strong>), em (<strong>Environmental</strong>), tiền (<strong>Technology</strong>), fở (<strong>Future</strong>).<br><br>Đáp án<br>1. A Popular Holiday <strong>Choice</strong> – Một lựa chọn nghỉ dưỡng phổ biến<br>2. How It All <strong>Started</strong> – Mọi thứ bắt đầu như thế nào / Nguồn gốc hình thành<br>3. Growing <strong>Industry</strong> – Ngành công nghiệp đang phát triển<br>4. <strong>Benefits</strong> for Local Communities – Những lợi ích dành cho cộng đồng địa phương<br>5. <strong>Environmental Concerns</strong> – Những mối quan ngại về môi trường<br>6. The Role of <strong>Technology</strong> – Vai trò của công nghệ<br>7. <strong>Future Predictions</strong> – Những dự đoán về tương lai"),
+  },
+  {
+    kicker: "Reading · Part 5",
+    title: "The Honey Bee Dance",
+    available: true,
+    questionCount: 7,
+    body: readingHeadingTask(7, "The Honey Bee Dance", "Hãy (Harvesting), cá (Colony), Đội (Domesticating), Đi (Distribution), Uống (Usefulness), ít (Individual), Pepsi (Protein)", [
+      "Ancient rock art depicting people collecting honey from bees' nests is sometimes regarded as evidence of early beekeeping. However, an image of someone holding a honeycomb reveals little about the colony's subsequent survival. The difference between honey collecting and beekeeping becomes more apparent when examining what is left for the bees. Although smoke helped collectors approach bees more safely, removing the entire honeycomb deprived the colony of its future food supply. In contrast, removable frames allow modern beekeepers to extract honey and return the empty comb to the hive. The quantity of honey harvested depends on how much the colony requires to survive.",
+      "Someone observing bees clustering around a moving worker may assume that the entire colony is controlled by one individual. Although communication through physical movements and chemical signals helps organise activities, it does not fully explain how the colony functions. A bee colony consists of a reproductive female (the queen), males primarily responsible for reproduction, and worker bees that perform most other tasks. Responsibilities are further divided among workers: some look after developing young bees, while others venture outside the hive to collect resources. Therefore, bees living in the same colony differ in their reproductive roles and responsibilities.",
+      "Placing a beehive near an orchard can increase fruit production, clearly demonstrating the economic benefits of beekeeping. However, the development that enabled humans to relocate bee colonies occurred long before they began renting them to fruit growers. Housing bees in specially designed structures allowed people to keep colonies close to residential areas and monitor them more frequently. Gradually, beekeepers gained greater control over which colonies to preserve and where to relocate them. The relationship between humans and bees evolved from searching for wild nests to actively managing colonies over the long term, although bees continued to search for food independently.",
+      "Current distribution records may create a false impression of the western honey bee's natural ability to spread across geographical barriers. Bee colonies were transported by settlers, and their descendants are now found in areas that the original populations could not have reached without human assistance. Consequently, their geographical distribution includes both their native habitats in parts of Africa, western Asia and Europe and introduced populations in more distant regions. Within these geographical areas, suitable habitats must provide more than abundant flowering plants. Protected spaces, such as hollows in trees or buildings, offer suitable conditions for colonies to construct their honeycombs.",
+      "A worker bee that repeatedly approaches a specific colour may simply be reacting to an immediate reward. To determine whether it remembers a learned connection, researchers can initially place a reward next to a coloured object and subsequently display the object without the reward. Comparing the results of multiple experiments allows scientists to differentiate learned behaviour from immediate reactions. However, the benefits of controlling experimental conditions extend beyond memory research. This approach also enables scientists to determine whether behavioral changes result from exposure to a specific factor or from natural differences between bee colonies.",
+      "During a hive inspection, a honeycomb frame may contain cells under preparation by worker bees, cells storing food and others sealed with wax. Because these cells are located close together, the different developmental stages may appear to occur simultaneously. However, observing an individual occupied cell reveals a chronological process. The egg hatches into a larva, which is fed by worker bees before continuing its development inside the sealed cell. During this protected period, the insect undergoes a physical transformation. Eventually, a fully developed adult bee with wings emerges, completing the developmental cycle that started in the same cell.",
+      "A worker bee returning with a heavy load is commonly believed to have collected nectar. However, the importance of each foraging trip depends on the colony's current needs. Pollen collected from flowers provides much of the protein necessary for the growth of young bees, whereas nectar serves primarily as a source of sugar and moisture. During periods of high temperatures, workers may collect water from ponds despite the abundance of flowers. The collected water can be used to prepare food for developing bees or distributed throughout the hive to reduce temperatures through evaporation. Therefore, the resources collected by bees reflect various needs that fluctuate according to environmental conditions.",
+    ], [
+      "Domesticating the bee",
+      "Usefulness in research",
+      "The life cycle of an individual",
+      "Harvesting honey",
+      "The hierarchy of the bee colony",
+      "Protein and liquid consumption",
+      "The distribution and habitat of bees",
+    ], [
+      "Harvesting honey",
+      "The hierarchy of the bee colony",
+      "Domesticating the bee",
+      "The distribution and habitat of bees",
+      "Usefulness in research",
+      "The life cycle of an individual",
+      "Protein and liquid consumption",
+    ], "Hãy (<strong>Harvesting</strong>), cá (<strong>Colony</strong>), Đội (<strong>Domesticating</strong>), Đi (<strong>Distribution</strong>), Uống (<strong>Usefulness</strong>), ít (<strong>Individual</strong>), Pepsi (<strong>Protein</strong>).<br><br>1. <strong>Harvesting honey</strong> – Thu hoạch mật ong<br>2. <strong>The hierarchy of the bee colony</strong> – Thứ bậc trong đàn ong<br>3. <strong>Domesticating the bee</strong> – Thuần hóa loài ong<br>4. <strong>The distribution and habitat of bees</strong> – Sự phân bố và môi trường sống của loài ong<br>5. <strong>Usefulness in research</strong> – Tính hữu ích trong nghiên cứu<br>6. <strong>The life cycle of an individual</strong> – Vòng đời của một cá thể<br>7. <strong>Protein and liquid consumption</strong> – Việc tiêu thụ protein và chất lỏng"),
+  },
+  {
+    kicker: "Reading · Part 5",
+    title: "Renting a Hotel as a Home",
+    available: true,
+    questionCount: 7,
+    body: readingHeadingTask(8, "Renting a Hotel as a Home", "", [
+      "In today's world, many individuals are opting to live in hotels because it is more affordable than renting a house. The cost of renting a hotel covers all expenses, including water, electricity, and even meals, often surpassing what traditional homes offer. Moreover, residents have the opportunity to negotiate long-term stays with hotel managers, making hotel living more cost-effective compared to renting a house.",
+      "While it may seem convenient to have meals readily available with private chefs in hotel restaurants, there are potential downsides to consider. Reliance on outside food options can impact health. Hotel meals often prioritize convenience over nutrition, which can lead to an unhealthy diet. This, in turn, may result in weight gain and nutrient deficiencies, leading to various health issues. As a result, you can suffer from medical bills in the long term - if you use the food in the restaurant cooked by the chef.",
+      "Moving to a hotel for an extended period requires careful planning and preparation. It's not a decision that can be made overnight. Individuals need to consider what belongings to bring, how to transport them, and how to organize their new living space. It's important to prioritize essential items and leave behind what is not necessary. By planning ahead, individuals can ensure a smooth transition to hotel living, avoiding unnecessary stress and disruptions.",
+      "Living in a hotel comes with certain rules and regulations that residents must follow. They have to adapt to the hotel's policies and accommodate the different lifestyles of fellow residents. This can sometimes mean compromising personal preferences to maintain harmony within the hotel environment. While there may be a loss of certain freedoms compared to living in a house, the trade-off is the convenience and services provided by the hotel.",
+      "Choosing to live in a hotel instead of renting a house often means downsizing and living with fewer possessions. This can bring various benefits, such as reduced clutter, easier maintenance, and a simplified lifestyle. Living with less can also lead to greater flexibility and mobility, as individuals are not tied down to a specific location or burdened with extensive belongings. Embracing a minimalist approach can enhance a sense of freedom and offer a more streamlined living experience.",
+      "Adjusting to hotel living can be tough, but it brings fresh outlooks. Living with less in a smaller space allows residents to focus on experiences instead of stuff, leading to a simpler and more flexible lifestyle. Plus, being in a hotel exposes people to different cultures and diverse individuals, broadening their minds and promoting openness. This change in perspective encourages personal growth, adaptability, and a deeper appreciation for the transient nature of life.",
+      "As the trend of living in hotels becomes increasingly popular, the hotel industry faces growing competition. Hotels must continually enhance their offerings and services to attract guests and secure their position in the market. The future of hotel living is predicted to be a competitive arena, as establishments strive to captivate customers and meet their evolving needs and preferences. This competition benefits consumers, as it fosters innovation and ensures a diverse range of hotel options to choose from.",
+    ], [
+      "The Benefits of Living Less",
+      "The Challenges that Come with a New Perspective",
+      "The Price of Convenience is High",
+      "A Financial Viable Solution",
+      "Competitive Business",
+      "The Importance of Planning in Advance",
+      "The Impact of Losing Freedom",
+    ], [
+      "A Financial Viable Solution",
+      "The Price of Convenience is High",
+      "The Importance of Planning in Advance",
+      "The Impact of Losing Freedom",
+      "The Benefits of Living Less",
+      "The Challenges that Come with a New Perspective",
+      "Competitive Business",
+    ], "A sensible <strong>financial</strong> solution<br><br>The Price of <strong>Convenience</strong> is High<br><br>The Importance of Planning in <strong>Advance</strong><br><br>The Impact of <strong>Losing</strong> Freedom<br><br>The <strong>Benefits</strong> of Using Less<br><br>The <strong>Challenges</strong> that Come with a New Perspective<br><br>Competitive <strong>Business</strong><br><br><strong>Gợi ý cách nhớ</strong><br><br>Phải (<strong>financial</strong>), có (<strong>convenience</strong>), anh (<strong>advance</strong>), Long (<strong>Losing</strong>) bên (<strong>benefits</strong>) Chang (<strong>Challenges</strong>)"),
+  },
 ];
 
 const getReadingQuestions = (partId) => {
@@ -2233,7 +2580,7 @@ const readingParts = [
     heading: "Reading · Part 1",
     title: "Reading Practice - Part 1",
     description: "Chọn từ phù hợp điền vào chỗ trống",
-    count: 4,
+    count: 5,
   },
   {
     id: "2-3",
@@ -2241,7 +2588,7 @@ const readingParts = [
     heading: "Reading · Part 2–3",
     title: "Reading Practice - Part 2-3",
     description: "Sắp xếp các câu theo đúng thứ tự",
-    count: 11,
+    count: 18,
   },
   {
     id: "4",
@@ -2249,7 +2596,7 @@ const readingParts = [
     heading: "Reading · Part 4",
     title: "Reading Practice - Part 4",
     description: "Đọc ý kiến 4 người và ghép người phù hợp với từng câu hỏi",
-    count: 5,
+    count: 9,
   },
   {
     id: "5",
@@ -2257,7 +2604,7 @@ const readingParts = [
     heading: "Reading · Part 5",
     title: "Reading Practice - Part 5",
     description: "Ghép tiêu đề với đoạn văn",
-    count: 5,
+    count: 8,
   },
 ];
 
@@ -4433,12 +4780,12 @@ const openReadingPart = (partId) => {
   readingStartBanner.hidden = questions.length === 0;
   readingStartTitle.textContent = `Luyện cả ${part.label}`;
   readingStartDescription.textContent = part.id === "1"
-    ? "Làm lần lượt 4 bài, bấm “Kiểm tra” để xem kết quả. Mỗi lần vào bài là một lượt làm mới."
+    ? "Làm lần lượt 5 bài, bấm “Kiểm tra” để xem kết quả. Mỗi lần vào bài là một lượt làm mới."
     : part.id === "4"
-      ? "Làm lần lượt 5 bài. Mỗi bài gồm 4 đoạn ý kiến và 7 câu hỏi ghép người phù hợp."
+      ? "Làm lần lượt 9 bài. Mỗi bài gồm 4 đoạn ý kiến và 7 câu hỏi ghép người phù hợp."
       : part.id === "5"
         ? "Làm lần lượt 5 bài. Mỗi bài gồm 7 đoạn văn cần ghép với tiêu đề phù hợp."
-        : "Làm lần lượt 11 bài. Nội dung chi tiết hiện có đến câu 11.";
+        : "Làm lần lượt 18 bài. Nội dung chi tiết hiện có đến câu 18.";
   readingQuestionTotal.textContent = `${part.count} bài`;
 
   if (questions.length > 0) {
