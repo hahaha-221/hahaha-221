@@ -199,11 +199,15 @@ const formatSpeakingCountdown = (seconds) => {
   return `${String(minutes).padStart(2, "0")}:${remainder}`;
 };
 
-const responseTimer = ({ mode = "answer", duration, preparation = 0, startLabel, status }) => {
+const responseTimer = ({ mode = "answer", duration, preparation = 0, startLabel, status, tone = 1, autoAdvance = false }) => {
   const initialSeconds = mode === "extended" ? preparation : duration;
   return `
-    <div class="response-timer-control" data-response-timer-control>
+    <div class="response-timer-control" data-response-timer-control data-response-tone="${tone}">
+      <span class="speaking-recording-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"></path></svg>
+      </span>
       <output class="speaking-timer-countdown" data-response-countdown role="timer" aria-label="Thời gian còn lại" aria-live="off">${formatSpeakingCountdown(initialSeconds)}</output>
+      <div class="speaking-timer-progress" aria-hidden="true"><span data-response-progress></span></div>
       <div class="response-timer-actions">
         <button
           class="response-button"
@@ -219,19 +223,28 @@ const responseTimer = ({ mode = "answer", duration, preparation = 0, startLabel,
           : ""}
       </div>
       <p class="speaking-timer-status" data-response-status aria-live="polite">${status}</p>
+      ${autoAdvance ? `<p class="speaking-auto-advance-hint">Hết giờ sẽ tự động ghi âm và chuyển sang câu tiếp theo.</p>` : ""}
     </div>
   `;
 };
 
-const responseCard = (question, index, { questionCount, timerSeconds } = {}) => `
-  <li class="question-card">
+const responseCard = (question, index, {
+  questionCount,
+  timerSeconds,
+  tone,
+  showNumber = false,
+  sequential = false,
+} = {}) => `
+  <li class="question-card speaking-question-card" ${sequential && index > 0 ? "hidden" : ""}>
     ${questionCount ? `<span class="speaking-question-progress">QUESTION ${index + 1} OF ${questionCount}</span>` : ""}
-    <strong>${index + 1}. ${question}</strong>
+    <strong>${showNumber ? `${index + 1}. ` : ""}${question}</strong>
     ${timerSeconds
       ? responseTimer({
         duration: timerSeconds,
-        startLabel: "Bắt đầu trả lời · 45 giây",
-        status: "Sẵn sàng · 45 giây cho câu này.",
+        tone,
+        autoAdvance: true,
+        startLabel: `Bắt đầu trả lời · ${timerSeconds} giây`,
+        status: `Sẵn sàng · ${timerSeconds} giây cho câu này.`,
       })
       : ""}
   </li>
@@ -266,10 +279,13 @@ const renderSpeakingPartBody = (exam, partIndex) => {
 
   const promptCount = part.questions.length;
   const questionCount = promptCount + (part.missingQuestions || 0);
-  const questionTimerSeconds = partIndex === 1 || partIndex === 2 ? 45 : null;
+  const questionTimerSeconds = partIndex === 0 ? 30 : partIndex === 1 || partIndex === 2 ? 45 : null;
   const questions = part.questions.map((question, index) => responseCard(question, index, {
-    questionCount,
+    questionCount: partIndex < 3 ? questionCount : 0,
     timerSeconds: questionTimerSeconds,
+    tone: partIndex + 1,
+    showNumber: partIndex === 3,
+    sequential: partIndex < 3,
   })).join("");
   const images = part.images.map((image) => `
     <figure class="speaking-image-card">
@@ -283,21 +299,16 @@ const renderSpeakingPartBody = (exam, partIndex) => {
     ? `<p class="speaking-source-note">${part.sourceNote}</p>`
     : "";
   const partInstructions = speakingPartInstructionParagraphs[partIndex];
-  const partTimer = partIndex === 0
+  const partTimer = partIndex === 3
     ? responseTimer({
-      duration: 30,
-      startLabel: "Bắt đầu · 30 giây cho 3 câu",
-      status: "Sẵn sàng · đếm giờ chung cho cả 3 câu.",
+      mode: "extended",
+      duration: 120,
+      preparation: 60,
+      tone: 4,
+      startLabel: "Bắt đầu chuẩn bị · 1 phút",
+      status: "60 giây chuẩn bị, sau đó 120 giây trả lời cả 3 câu.",
     })
-    : partIndex === 3
-      ? responseTimer({
-        mode: "extended",
-        duration: 120,
-        preparation: 60,
-        startLabel: "Bắt đầu chuẩn bị · 1 phút",
-        status: "60 giây chuẩn bị, sau đó 120 giây trả lời cả 3 câu.",
-      })
-      : "";
+    : "";
 
   return `
     <div class="task-callout speaking-part-intro speaking-part-intro-${partIndex + 1}">
@@ -306,9 +317,8 @@ const renderSpeakingPartBody = (exam, partIndex) => {
     </div>
     <p class="speaking-session-recording-status" data-speaking-session-recording-status aria-live="polite">Hướng dẫn và câu hỏi của mỗi Part sẽ được đọc trước khi bộ đếm bắt đầu.</p>
     ${images ? `<div class="speaking-image-grid" data-image-count="${part.images.length}">${images}</div>` : ""}
-    ${partIndex === 0 ? partTimer : ""}
     ${partialNote}${imageNote}
-    <ul class="question-list">${questions}</ul>
+    <ul class="question-list speaking-question-list speaking-question-list-${partIndex + 1}">${questions}</ul>
     ${partIndex === 3 ? partTimer : ""}
   `;
 };
@@ -2620,6 +2630,8 @@ const writingTopicModeSummary = document.getElementById("writingTopicModeSummary
 const writingHeroSubtitle = document.getElementById("writingHeroSubtitle");
 const writingTimeBadge = document.getElementById("writingTimeBadge");
 const practiceBackButton = document.getElementById("practiceBackButton");
+const speakingSessionHeading = document.getElementById("speakingSessionHeading");
+const speakingSessionName = document.getElementById("speakingSessionName");
 const readingLandingPanel = document.getElementById("readingLandingPanel");
 const readingPartPanel = document.getElementById("readingPartPanel");
 const readingPartGrid = document.getElementById("readingPartGrid");
@@ -2821,12 +2833,16 @@ const stopResponseTimer = (statusText = "Đã dừng") => {
   if (activeResponseControl) {
     const button = activeResponseControl.querySelector("[data-response-timer]");
     const countdown = activeResponseControl.querySelector("[data-response-countdown]");
+    const progress = activeResponseControl.querySelector("[data-response-progress]");
     const status = activeResponseControl.querySelector("[data-response-status]");
     const skipPreparationButton = activeResponseControl.querySelector("[data-response-skip-preparation]");
     const initialSeconds = button.dataset.responseMode === "extended"
       ? Number(button.dataset.responsePreparation)
       : Number(button.dataset.responseDuration);
     countdown.textContent = formatSpeakingCountdown(initialSeconds);
+    if (progress) {
+      progress.style.width = "100%";
+    }
     button.disabled = false;
     button.textContent = button.dataset.responseStartLabel;
     status.textContent = statusText;
@@ -2956,9 +2972,15 @@ const tickResponseTimer = () => {
   if (!activeResponseState) {
     return;
   }
-  const { responseButton, countdown, status, skipPreparationButton } = activeResponseState;
+  const { responseButton, countdown, progress, status, skipPreparationButton } = activeResponseState;
   activeResponseState.remaining = Math.max(activeResponseState.remaining - 1, 0);
   countdown.textContent = formatSpeakingCountdown(activeResponseState.remaining);
+  const phaseDuration = activeResponseState.phase === "preparation"
+    ? Number(responseButton.dataset.responsePreparation)
+    : Number(responseButton.dataset.responseDuration);
+  if (progress) {
+    progress.style.width = `${(activeResponseState.remaining / phaseDuration) * 100}%`;
+  }
   if (activeResponseState.remaining > 0) {
     return;
   }
@@ -2966,7 +2988,10 @@ const tickResponseTimer = () => {
     activeResponseState.phase = "answer";
     activeResponseState.remaining = Number(responseButton.dataset.responseDuration);
     countdown.textContent = formatSpeakingCountdown(activeResponseState.remaining);
-    status.textContent = "Đang trả lời cả 3 câu.";
+    status.textContent = "Đang ghi âm câu trả lời.";
+    if (progress) {
+      progress.style.width = "100%";
+    }
     if (skipPreparationButton) {
       skipPreparationButton.hidden = true;
     }
@@ -2992,6 +3017,7 @@ const startResponseTimer = (responseButton, skipPreparation = false) => {
   delete responseButton.dataset.responseCompleted;
   const control = responseButton.closest("[data-response-timer-control]");
   const countdown = control.querySelector("[data-response-countdown]");
+  const progress = control.querySelector("[data-response-progress]");
   const status = control.querySelector("[data-response-status]");
   const skipPreparationButton = control.querySelector("[data-response-skip-preparation]");
   const isExtended = responseButton.dataset.responseMode === "extended";
@@ -3003,6 +3029,7 @@ const startResponseTimer = (responseButton, skipPreparation = false) => {
   activeResponseState = {
     responseButton,
     countdown,
+    progress,
     status,
     skipPreparationButton,
     phase,
@@ -3017,8 +3044,11 @@ const startResponseTimer = (responseButton, skipPreparation = false) => {
     ? "Đang chuẩn bị."
     : isExtended
       ? "Bỏ qua chuẩn bị. Đang trả lời cả 3 câu."
-      : "Đang trả lời.";
+      : "Đang ghi âm câu trả lời.";
   countdown.textContent = formatSpeakingCountdown(remaining);
+  if (progress) {
+    progress.style.width = "100%";
+  }
   responseInterval = window.setInterval(tickResponseTimer, 1000);
   updateSpeakingTimerToggle();
 };
@@ -3032,12 +3062,9 @@ speakingTimerToggle.addEventListener("click", () => {
     responseInterval = null;
     activeResponseState.status.textContent = "Đã tạm dừng thời gian.";
   } else {
-    const isExtended = activeResponseState.responseButton.dataset.responseMode === "extended";
     activeResponseState.status.textContent = activeResponseState.phase === "preparation"
       ? "Đang chuẩn bị."
-      : isExtended
-        ? "Đang trả lời cả 3 câu."
-        : "Đang trả lời.";
+      : "Đang ghi âm câu trả lời.";
     responseInterval = window.setInterval(tickResponseTimer, 1000);
   }
   updateSpeakingTimerToggle();
@@ -3120,6 +3147,15 @@ const renderSpeakingRecordingStatus = () => {
   status.forEach((element) => {
     element.textContent = message;
   });
+  if (activeSkill?.name === "Speaking") {
+    const sessionStatus = practiceHeading.querySelector(".session-status");
+    saveStatus.textContent = recording?.recorder.state === "recording"
+      ? "Đang ghi âm"
+      : speakingSessionAudioError
+        ? "Lỗi micro"
+        : "Micro sẵn sàng";
+    sessionStatus.classList.toggle("is-recording", recording?.recorder.state === "recording");
+  }
 };
 
 const stopSpeakingRecording = () => {
@@ -4090,6 +4126,13 @@ const renderPart = () => {
     cancelSpeakingPrompt();
     speakingPartInstructionsRead = false;
   }
+  const isSpeaking = activeSkill.name === "Speaking";
+  practiceView.classList.toggle("is-speaking-test", isSpeaking);
+  practiceView.dataset.activePart = String(activePart);
+  speakingSessionHeading.hidden = !isSpeaking;
+  if (isSpeaking) {
+    speakingSessionName.textContent = `Đề ${activeSkill.topicId}: ${activeSkill.topicTitle}`;
+  }
   const part = activeSkill.parts[activePart];
   taskKicker.textContent = part.kicker;
   practiceTitle.textContent = part.title;
@@ -4161,11 +4204,23 @@ const advanceSpeakingPartIfComplete = () => {
   }
   const responseButtons = [...taskBody.querySelectorAll("[data-response-timer]")];
   const nextResponseButton = responseButtons.find((button) => button.dataset.responseCompleted !== "true");
-  if (activePart > 0 && nextResponseButton) {
+  if (nextResponseButton) {
+    const currentResponseButton = responseButtons.find((button) => {
+      const questionCard = button.closest(".speaking-question-card");
+      return button.dataset.responseCompleted === "true" && (!questionCard || !questionCard.hidden);
+    });
+    const currentQuestion = currentResponseButton?.closest(".speaking-question-card");
+    const nextQuestion = nextResponseButton.closest(".speaking-question-card");
+    if (currentQuestion) {
+      currentQuestion.hidden = true;
+    }
+    if (nextQuestion) {
+      nextQuestion.hidden = false;
+    }
     readSpeakingPromptThenStartTimer(nextResponseButton);
     return;
   }
-  if (nextResponseButton || activePart >= activeSkill.parts.length - 1) {
+  if (activePart >= activeSkill.parts.length - 1) {
     return;
   }
   activePart += 1;
@@ -4677,7 +4732,7 @@ const startSpeakingTest = (topicId) => {
   readingCheckButton.hidden = true;
   timerChip.hidden = true;
   setActiveNav("Speaking");
-  saveStatus.textContent = "Chưa lưu";
+  saveStatus.textContent = "Micro sẵn sàng";
   saveStatus.style.color = "";
   document.querySelector(".saved-dot").style.background = "";
   renderTabs();

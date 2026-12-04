@@ -5835,3 +5835,368 @@ p {
     transition-duration: 0.01ms !important;
   }
 }
+
+.practice-view.is-speaking-test .practice-heading {
+  width: min(100%, 640px);
+  min-height: 72px;
+  margin: 14px auto 0;
+  padding: 8px 12px;
+  gap: 10px;
+  border: 1px solid #e6eaf0;
+  border-top: 4px solid var(--blue);
+  border-radius: 14px 14px 0 0;
+  background: #fff;
+}
+
+.practice-view.is-speaking-test .back-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e4e9f0;
+  border-radius: 10px;
+  font-size: 0;
+}
+
+.practice-view.is-speaking-test .back-button span {
+  font-size: 20px;
+}
+
+.speaking-session-title {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.speaking-session-title span {
+  color: #78869a;
+  font-size: 10px;
+}
+
+.speaking-session-title strong {
+  overflow: hidden;
+  color: #1d2b41;
+  font-size: 12px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
+
+.practice-view.is-speaking-test .session-status {
+  flex: 0 0 auto;
+  margin-left: 0;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #eefaf4;
+  color: #25885e;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.practice-view.is-speaking-test .session-status.is-recording {
+  background: #fff0f0;
+  color: #d63d3d;
+}
+
+.practice-view.is-speaking-test .session-status.is-recording .saved-dot {
+  background: #e04444;
+}
+
+.practice-view.is-speaking-test .speaking-timer-toggle,
+.practice-view.is-speaking-test .timer-chip {
+  display: none;
+}
+
+.practice-view.is-speaking-test .part-tabs {
+  width: min(100%, 640px);
+  margin: 0 auto;
+  padding: 8px 12px;
+  gap: 6px;
+  border: 1px solid #e6eaf0;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: #fff;
+}
+
+.practice-view.is-speaking-test .part-tab {
+  min-height: 31px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.practice-view.is-speaking-test .practice-content {
+  width: min(100%, 640px);
+  margin: 12px auto 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.practice-view.is-speaking-test .task-intro,
+.practice-view.is-speaking-test .speaking-session-recording-status {
+  display: none;
+}
+
+.practice-view.is-speaking-test .task-body {
+  padding: 0;
+}
+
+.practice-view.is-speaking-test .task-callout {
+  margin: 0 0 11px;
+  padding: 8px 10px;
+  border-radius: 0 7px 7px 0;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.practice-view.is-speaking-test .task-callout strong {
+  font-size: 11px;
+}
+
+.practice-view.is-speaking-test .task-callout p {
+  margin: 4px 0 0;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.practice-view.is-speaking-test .speaking-part-intro-1 {
+  border-left-color: #3971e7;
+  background: #edf4ff;
+  color: #35598f;
+}
+
+.practice-view.is-speaking-test .speaking-part-intro-2 {
+  border-left-color: #31b884;
+  background: #effaf5;
+  color: #2d765d;
+}
+
+.practice-view.is-speaking-test .speaking-part-intro-3 {
+  border-left-color: #dfa833;
+  background: #fff8e9;
+  color: #866a2a;
+}
+
+.practice-view.is-speaking-test .speaking-part-intro-4 {
+  border-left-color: #ce5353;
+  background: #fff1f1;
+  color: #8d4242;
+}
+
+.practice-view.is-speaking-test .speaking-image-grid {
+  width: min(100%, 560px);
+  margin: 11px auto 0;
+  gap: 9px;
+}
+
+.practice-view.is-speaking-test .speaking-image-card {
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.practice-view.is-speaking-test .speaking-image-card img {
+  max-height: 190px;
+}
+
+.practice-view.is-speaking-test .speaking-image-grid[data-image-count="1"] .speaking-image-card img {
+  max-width: 400px;
+  max-height: 190px;
+}
+
+.practice-view.is-speaking-test .speaking-question-list {
+  width: min(100%, 560px);
+  gap: 0;
+  margin: 10px auto 0;
+}
+
+.practice-view.is-speaking-test .speaking-question-card {
+  min-height: 184px;
+  padding: 14px 18px 12px;
+  border-top: 3px solid #3971e7;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.practice-view.is-speaking-test .speaking-question-list-2 .speaking-question-card {
+  border-top-color: #31b884;
+}
+
+.practice-view.is-speaking-test .speaking-question-list-3 .speaking-question-card {
+  border-top-color: #dfa833;
+}
+
+.practice-view.is-speaking-test .speaking-question-list-4 .speaking-question-card {
+  border-top-color: #ce5353;
+}
+
+.practice-view.is-speaking-test .speaking-question-progress {
+  margin-bottom: 8px;
+  padding: 3px 8px;
+  font-size: 9px;
+}
+
+.practice-view.is-speaking-test .speaking-question-card > strong {
+  margin: 4px 0 0;
+  color: #17243b;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.practice-view.is-speaking-test .speaking-question-list-4 .speaking-question-card {
+  min-height: 0;
+  padding: 8px 10px;
+  border: 0;
+  text-align: left;
+}
+
+.practice-view.is-speaking-test .speaking-question-list-4 .speaking-question-card > strong {
+  margin: 0;
+  font-size: 11px;
+}
+
+.practice-view.is-speaking-test .response-timer-control {
+  width: 100%;
+  margin: 9px 0 0;
+  padding: 8px 0 0;
+  gap: 5px;
+  border-top: 1px solid #edf0f5;
+}
+
+.practice-view.is-speaking-test .speaking-recording-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff1f1;
+  color: #df3838;
+}
+
+.practice-view.is-speaking-test .speaking-recording-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.practice-view.is-speaking-test .speaking-timer-countdown {
+  color: var(--speaking-timer-tone, #df3838);
+  font-size: 40px;
+  font-weight: 750;
+}
+
+.practice-view.is-speaking-test .response-timer-control[data-response-tone="1"] {
+  --speaking-timer-tone: #df3838;
+}
+
+.practice-view.is-speaking-test .response-timer-control[data-response-tone="2"] {
+  --speaking-timer-tone: #2cae7a;
+}
+
+.practice-view.is-speaking-test .response-timer-control[data-response-tone="3"] {
+  --speaking-timer-tone: #d39a21;
+}
+
+.practice-view.is-speaking-test .response-timer-control[data-response-tone="4"] {
+  --speaking-timer-tone: #df3838;
+}
+
+.speaking-timer-progress {
+  width: min(220px, 70%);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #edf0f5;
+}
+
+.speaking-timer-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--speaking-timer-tone, #df3838);
+  transition: width 180ms linear;
+}
+
+.practice-view.is-speaking-test .speaking-timer-status {
+  color: var(--speaking-timer-tone, #df3838);
+  font-size: 9px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.practice-view.is-speaking-test .speaking-auto-advance-hint {
+  margin: 0;
+  color: #7c8798;
+  font-size: 9px;
+}
+
+.practice-view.is-speaking-test .response-button[data-response-timer]:disabled {
+  display: none;
+}
+
+.practice-view.is-speaking-test .practice-actions {
+  width: min(100%, 640px);
+  min-height: 46px;
+  margin: 5px auto 24px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+}
+
+.practice-view.is-speaking-test:not([data-active-part="3"]) .practice-actions {
+  display: none;
+}
+
+.practice-view.is-speaking-test[data-active-part="3"] .practice-actions {
+  display: flex;
+}
+
+.practice-view.is-speaking-test .practice-actions .progress-label {
+  display: none;
+}
+
+.practice-view.is-speaking-test .practice-actions .action-buttons {
+  width: 100%;
+  justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+  .practice-view.is-speaking-test .practice-heading {
+    margin-top: 8px;
+    padding: 7px 8px;
+    gap: 6px;
+  }
+
+  .practice-view.is-speaking-test .speaking-session-title strong {
+    font-size: 10px;
+  }
+
+  .practice-view.is-speaking-test .session-status {
+    padding: 6px;
+    font-size: 9px;
+  }
+
+  .practice-view.is-speaking-test .part-tabs {
+    padding: 7px 8px;
+  }
+
+  .practice-view.is-speaking-test .practice-content {
+    margin-top: 9px;
+  }
+
+  .practice-view.is-speaking-test .speaking-question-card {
+    min-height: 170px;
+    padding: 13px 10px 10px;
+  }
+}

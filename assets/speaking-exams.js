@@ -27,8 +27,11 @@ window.speakingExamData = {
       parts: [
         {
           images: [],
-          questions: ["What do you like doing in your free time?"],
-          missingQuestions: 2,
+          questions: [
+            "What do you like doing in your free time?",
+            "Tell me the best way to travel around your country.",
+            "Describe your journey here today.",
+          ],
         },
         {
           images: [
@@ -37,8 +40,11 @@ window.speakingExamData = {
               alt: "Người bố chơi đá bóng cùng con gái trong công viên",
             },
           ],
-          questions: ["Describe the picture?"],
-          missingQuestions: 2,
+          questions: [
+            "Describe the picture?",
+            "What outdoor activities do you take part in?",
+            "Why do many people like outdoor activities?",
+          ],
         },
         {
           images: [
@@ -51,8 +57,11 @@ window.speakingExamData = {
               alt: "Một cỗ xe ngựa trên đường phố",
             },
           ],
-          questions: ["Tell me what you see from the two pictures?"],
-          missingQuestions: 2,
+          questions: [
+            "Tell me what you see from the two pictures?",
+            "What are the interesting points of these 2 ways of traveling above?",
+            "Should animals be treated like a means of transportation?",
+          ],
         },
         {
           images: [
